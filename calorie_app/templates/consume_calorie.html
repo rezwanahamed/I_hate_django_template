@@ -1,0 +1,38 @@
+{% extends 'master/base.html' %}
+
+
+{% block content %}
+  <div class="container">
+    <h2>Consume Calories</h2>
+
+    <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">SNO</th>
+      <th scope="col">Calorie Name</th>
+      <th scope="col">Calories</th>
+      <th scope="col">Date</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+    {% for data  in consumed_calorie %}
+    <tr>
+      <th>{{ forloop.counter }}</th>
+      <td>{{ data.item_name }}</td>
+      <td>{{ data.calorie }}</td>
+      <td>{{ data.created_at }}</td>
+      <td>
+        <a href="{% url 'update_calorie_page' data.id %}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="{% url 'delete_calorie_page' data.id %}" class="btn btn-sm btn-danger">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+ 
+    <a href="{% url 'add_calorie_page' %}" class="btn btn-primary">Add calorie</a>
+  </div>
+{% endblock content %}
+  

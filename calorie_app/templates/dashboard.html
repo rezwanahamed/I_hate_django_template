@@ -1,0 +1,75 @@
+{% include 'master/base.html' %} {% block content %}
+<div class="container">
+  <h2>Welcome {{ request.user.username }}!</h2>
+
+  <div class="row mt-4">
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">User Profile</h5>
+          <p class="card-text">
+            <strong>Age:</strong> {{ user_profile.age }}<br>
+            <strong>Weight:</strong> {{ user_profile.weight }} kg<br>
+            <strong>Height:</strong> {{ user_profile.height }} cm<br>
+            <strong>BMR:</strong> {{ user_profile.bmr }} cal
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">BMR</h5>
+          <p class="card-text">
+            <h3>{{ bmr }} cal</h3>
+          </p>
+          <p class="card-text text-muted">
+            Calories consumed today
+          </p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title">Today's Calorie</h5>
+          <p class="card-text">
+            <h3>{{ today_consumed_calorie_sum }} cal</h3>
+          </p>
+          <p class="card-text text-muted">
+            Calories remaining for today
+          </p>
+        </div>`
+      </div>
+    </div>
+  </div>
+
+      <table class="table">
+  <thead>
+    <tr>
+      <th scope="col">SNO</th>
+      <th scope="col">Calorie Name</th>
+      <th scope="col">Calories</th>
+      <th scope="col">Date</th>
+      <th scope="col">Action</th>
+    </tr>
+  </thead>
+  <tbody>
+    
+    {% for data  in today_consumed_calories %}
+    <tr>
+      <th>{{ forloop.counter }}</th>
+      <td>{{ data.item_name }}</td>
+      <td>{{ data.calorie }}</td>
+      <td>{{ data.created_at }}</td>
+      <td>
+        <a href="{% url 'update_calorie_page' data.id %}" class="btn btn-sm btn-warning">Edit</a>
+        <a href="{% url 'delete_calorie_page' data.id %}" class="btn btn-sm btn-danger">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% endblock content %}

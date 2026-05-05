@@ -1,0 +1,11 @@
+{% extends 'master/base.html' %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+{% include 'master/messages.html' %}
+<h2>{{ form_title }}</h2>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %} {{ form_data | crispy }}
+  <button type="submit" class="btn btn-primary">{{form_button}}</button>
+</form>
+{% endblock content %}

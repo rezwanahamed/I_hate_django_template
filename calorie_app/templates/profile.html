@@ -1,0 +1,16 @@
+{% extends 'master/base.html' %}
+
+
+{% block content %}
+  <div class="container">
+    <p>Name: {{request.user.user_info.name}}</p>
+    <p>Age: {{request.user.user_info.age}}</p>
+    <p>Gender: {{request.user.user_info.gender}}</p>
+    <p>Height: {{request.user.user_info.height}}</p>
+    <p>weight: {{request.user.user_info.weight}}</p>
+    <p>BRM: {{request.user.user_info.bmr}}</p>
+ 
+    <a href="{% url 'edit_user_profile_page' %}" class="btn btn-primary">Edit profile</a>
+  </div>
+{% endblock content %}
+  
